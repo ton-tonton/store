@@ -28,7 +28,7 @@ class McpController < ApplicationController
       title: "StoreMCP",
       version: "1.0.0",
       instructions: "This give you CRUD the products",
-      tools: [],
+      tools: Tools.all,
       prompts: [],
       server_context: {},
     )
