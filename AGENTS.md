@@ -132,7 +132,7 @@ test/
 
 ## Coding Style
 
-@STYLE.md
+Read from STYLE.md file.
 
 ## Best Practices
 
