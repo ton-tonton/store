@@ -124,6 +124,28 @@ class SomeClass
 end
 ```
 
+## Class definitions
+
+We prefer compact class syntax over nested module names for clarity and conciseness.
+
+```ruby
+# Bad
+module Mcp
+  module Tools
+    class AddTool
+      # ...
+    end
+  end
+end
+
+# Good
+class Mcp::Tools::AddTool
+  # ...
+end
+```
+
+This makes the class namespace immediately clear and reduces indentation levels. Use nested syntax only when you need to define multiple classes within the same module in a single file, or when you need to add module-level code.
+
 ## CRUD controllers
 
 We model web endpoints as CRUD operations on resources (REST). When an action doesn't map cleanly to a standard CRUD verb, we introduce a new resource rather than adding custom actions.
