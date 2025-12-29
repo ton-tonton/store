@@ -1,4 +1,4 @@
-module Tool
+module Tools
   def self.all
     # Get all constants defined in the Tools module that are classes
     # and inherit from MCP::Tool, but exclude BaseTool itself

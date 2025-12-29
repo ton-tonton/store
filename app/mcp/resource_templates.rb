@@ -1,4 +1,4 @@
-module ResourceTemplate
+module ResourceTemplates
   def self.all
     [
       MCP::ResourceTemplate.new(

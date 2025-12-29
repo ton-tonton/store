@@ -28,15 +28,15 @@ class McpController < ApplicationController
       title: "StoreMCP",
       version: "1.0.0",
       instructions: "This give you CRUD the products",
-      tools: Tool.all,
-      resources: Resource.all,
-      resource_templates: ResourceTemplate.all,
-      prompts: [],
+      tools: Tools.all,
+      resources: Resources.all,
+      resource_templates: ResourceTemplates.all,
+      prompts: Prompts.all,
       server_context: {},
     )
 
     server.resources_read_handler do |params|
-      [ Resource.handle(uri: params[:uri]) ]
+      [ Resources.handle(uri: params[:uri]) ]
     end
 
     server
