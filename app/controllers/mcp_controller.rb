@@ -23,14 +23,22 @@ class McpController < ApplicationController
   private
 
   def mcp_server
-    MCP::Server.new(
+    server = MCP::Server.new(
       name: "store_mcp",
       title: "StoreMCP",
       version: "1.0.0",
       instructions: "This give you CRUD the products",
-      tools: Tools.all,
+      tools: Tool.all,
+      resources: Resource.all,
+      resource_templates: ResourceTemplate.all,
       prompts: [],
       server_context: {},
     )
+
+    server.resources_read_handler do |params|
+      [ Resource.handle(uri: params[:uri]) ]
+    end
+
+    server
   end
 end
