@@ -11,24 +11,34 @@ class Tools::Products::GetTool < Tools::BaseTool
   def self.call(id:, server_context:)
     product = Product.find(id)
 
-    image_url = if product.featured_image.attached?
-      Rails.application.routes.url_helpers.rails_blob_url(product.featured_image)
-    else
-      nil
-    end
-
     product_data = {
       id: product.id,
       name: product.name,
       description: product.description.to_plain_text,
-      image_url: image_url,
       created_at: product.created_at,
       updated_at: product.updated_at
     }
 
-    MCP::Tool::Response.new([ {
+    content = [ {
       type: "text",
       text: "Product details:\n#{JSON.pretty_generate(product_data)}"
-    } ])
+    } ]
+
+    if product.featured_image.attached?
+      image_data = product.featured_image.download
+      base64_data = Base64.strict_encode64(image_data)
+
+      content << {
+        type: "image",
+        data: base64_data,
+        mimeType: product.featured_image.content_type,
+        annotations: {
+          audience: [ "user" ],
+          priority: 0.9
+        }
+      }
+    end
+
+    MCP::Tool::Response.new(content)
   end
 end
