@@ -15,6 +15,15 @@ Rails.application.routes.draw do
   # MCP (Model Context Protocol) endpoints
   resources :mcp, only: [ :index, :create ]
 
+  # API routes
+  namespace :api do
+    namespace :v1 do
+      namespace :products do
+        resources :summaries
+      end
+    end
+  end
+
   # Defines the root path route ("/")
   root "products#index"
 

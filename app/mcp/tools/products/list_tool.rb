@@ -7,7 +7,7 @@ class Tools::Products::ListTool < Tools::BaseTool
   )
 
   def self.call(server_context:)
-    products = Product.all.pluck(:id, :name)
+    products = Product.all.select(:id, :name).as_json
 
     MCP::Tool::Response.new([ {
       type: "text",

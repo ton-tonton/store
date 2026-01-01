@@ -81,6 +81,8 @@ Rails.application.configure do
 
   # Enable DNS rebinding protection and other `Host` header attacks.
   config.hosts = [
+    %r{localhost},
+    %r{127\.0\.0\.1},
     %r{.*\.ngrok-free\.app}     # Allow requests from ngrok
   ]
 end

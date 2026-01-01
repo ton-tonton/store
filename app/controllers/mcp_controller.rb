@@ -12,12 +12,9 @@ class McpController < ApplicationController
   # Handles MCP protocol requests (resources, tools, prompts)
   def create
     result = mcp_server.handle_json(request.body.read)
-
-    logger.info "============ Result calss: #{result.class.name} ============"
-    logger.debug result
-    logger.info "============================================================"
-
     render(json: result)
+  rescue => e
+    render(json: { error: e.message }, status: :internal_server_error)
   end
 
   private
